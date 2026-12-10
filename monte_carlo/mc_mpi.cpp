@@ -233,7 +233,7 @@ int main(int argc, char* argv[]) {
     MPI_Comm_size(MPI_COMM_WORLD, &size);
 
     fs::path data_dir = argc > 1 ? argv[1] : "../individual_stocks_5yr";
-    int num_paths     = argc > 2 ? std::stoi(argv[2]) : 10000;
+    int num_paths     = argc > 2 ? std::stoi(argv[2]) : 100000;
     int horizon       = argc > 3 ? std::stoi(argv[3]) : 252;
     std::string out   = argc > 4 ? argv[4] : "results_mpi.csv";
     const uint64_t base_seed = 42;
