@@ -1,0 +1,8 @@
+.git
+.freebuff
+real
+test
+*.exe
+monte_carlo/machinefile
+monte_carlo/packages.txt
+monte_carlo/results_*.csv
