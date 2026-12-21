@@ -6,10 +6,14 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 # MPICH + headers so mpi4py builds against the system MPI
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        mpich \
-        libmpich-dev \
-        build-essential \
+    mpich \
+    libmpich-dev \
+    build-essential \
+    openssh-client \
+    openssh-server \
     && rm -rf /var/lib/apt/lists/*
+
+RUN mkdir -p /run/sshd
 
 COPY monte_carlo/requirements.txt /tmp/requirements.txt
 RUN pip install --no-cache-dir -r /tmp/requirements.txt
