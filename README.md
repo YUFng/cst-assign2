@@ -13,9 +13,6 @@ parameters, and writes a summary of the simulated final-price distribution.
 └── monte_carlo/
     ├── mc_serial.py         # Python serial implementation
     ├── mc_mpi.py            # Python + mpi4py implementation
-    ├── mc_serial.cpp        # C++ serial implementation
-    ├── mc_mpi.cpp           # C++ MPI implementation
-    ├── mc_serial / mc_mpi   # Prebuilt C++ executables
     ├── machinefile          # Example MPI hosts and process slots
     ├── requirements.txt     # Python dependencies
     ├── results_serial.csv   # Example serial results
