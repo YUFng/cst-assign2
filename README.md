@@ -11,11 +11,9 @@ parameters, and writes a summary of the simulated final-price distribution.
 ├── all_stocks_5yr.csv       # Combined historical dataset
 ├── individual_stocks_5yr/   # 505 ticker-specific CSV files
 └── monte_carlo/
-    ├── mc_serial.py         # Python serial implementation
     ├── mc_mpi.py            # Python + mpi4py implementation
     ├── machinefile          # Example MPI hosts and process slots
     ├── requirements.txt     # Python dependencies
-    ├── results_serial.csv   # Example serial results
     └── results_mpi.csv      # Example MPI results
 ```
 ## Dataset
