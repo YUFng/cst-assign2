@@ -19,13 +19,13 @@ COPY monte_carlo/requirements.txt /tmp/requirements.txt
 RUN pip install --no-cache-dir -r /tmp/requirements.txt
 
 WORKDIR /app
-COPY monte_carlo/mc_serial.py monte_carlo/mc_mpi.py /app/monte_carlo/
+COPY monte_carlo/mc_mpi.py /app/monte_carlo/
 COPY individual_stocks_5yr /app/individual_stocks_5yr
 
 WORKDIR /app/monte_carlo
 
-# Default: serial run on the bundled stock data.
-CMD ["python3", "mc_serial.py", "/app/individual_stocks_5yr", "10000", "252", "results_serial.csv"]
+# Default: single-process run (equivalent to serial) on the bundled stock data.
+CMD ["mpiexec", "-n", "1", "python3", "mc_mpi.py", "/app/individual_stocks_5yr", "10000", "252", "results_mpi.csv"]
 
 # MPI run example:
 #   docker run --rm -v "$(pwd)/monte_carlo:/app/monte_carlo" mc-sim \

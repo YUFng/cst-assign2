@@ -17,8 +17,49 @@ import sys
 import numpy as np
 from mpi4py import MPI
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from mc_serial import fnv1a, read_closes, percentile_sorted  # noqa: E402
+
+def fnv1a(s):
+    """FNV-1a 64-bit hash of a stock name, used to give each stock its own seed."""
+    h = 1469598103934665603
+    for c in s.encode("utf-8"):
+        h ^= c
+        h = (h * 1099511628211) & 0xFFFFFFFFFFFFFFFF
+    return h
+
+
+def read_closes(path):
+    """Read the 'close' column (index 4). Skip header and bad/empty rows."""
+    closes = []
+    try:
+        with open(path, "r", encoding="utf-8", errors="ignore") as f:
+            next(f, None)  # ignore header
+            for line in f:
+                fields = line.rstrip("\r\n").split(",")
+                if len(fields) <= 4:
+                    continue
+                field = fields[4]
+                if not field:
+                    continue
+                try:
+                    v = float(field)
+                except ValueError:
+                    continue
+                if v > 0:
+                    closes.append(v)
+    except OSError:
+        return []
+    return closes
+
+
+def percentile_sorted(sorted_vals, p):
+    """Compute the p-th percentile of a sorted array (linear interpolation)."""
+    if len(sorted_vals) == 0:
+        return 0.0
+    idx = p * (len(sorted_vals) - 1)
+    lo = int(math.floor(idx))
+    hi = int(math.ceil(idx))
+    frac = idx - lo
+    return sorted_vals[lo] * (1 - frac) + sorted_vals[hi] * frac
 
 
 def simulate_closes(name, closes, num_paths, horizon, base_seed):
