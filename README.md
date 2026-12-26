@@ -73,15 +73,7 @@ Arguments are:
 ```
 Each stock is assigned cyclically to a rank (`stock i -> rank i % size`). Rank 0
 gathers the results and writes the output CSV.
-## C++ usage
-A C++17 or newer compiler, MPI development headers, and a compiler wrapper such
-as `mpicxx` are required.
-```bash
-cd monte_carlo
-mpicxx -O2 -std=c++17 mc_mpi.cpp -o mc_mpi
-mpiexec -n 4 ./mc_mpi ../individual_stocks_5yr 100000 252 results_mpi.csv
-```
-The C++ command-line arguments and output format match the Python programs.
+
 ## Docker usage
 The Docker image installs Python 3.12, NumPy, mpi4py, MPICH, and the required
 build tools. It copies the stock-data directory into the image.
